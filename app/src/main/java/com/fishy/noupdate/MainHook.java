@@ -26,8 +26,9 @@ public class MainHook implements IXposedHookLoadPackage {
             XposedHelpers.findAndHookMethod(Application.class, "attach", Context.class,
                     new XC_MethodHook() {
                         @Override protected void afterHookedMethod(MethodHookParam p) {
-                            Log.init((Context) p.args[0]);
-                            Log.i("app attached: " + p.args[0].getPackageName());
+                            Context ctx = (Context) p.args[0];
+                            Log.init(ctx);
+                            Log.i("app attached: " + ctx.getPackageName());
                         }
                     });
         } catch (Throwable t) { Log.e("attach hook", t); }
