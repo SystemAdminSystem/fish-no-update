@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 在这里填游戏包名，也可以在 LSPosed 里手动勾 -->
+    <string-array name="xposedscope">
+        <item>com.TARGET.game</item>
+    </string-array>
+</resources>
